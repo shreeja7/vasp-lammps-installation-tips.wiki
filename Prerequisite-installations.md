@@ -1,6 +1,6 @@
 # **Install Intel® Parallel Studio XE Cluster Edition for Linux:**
 
-If you are a student in a university, you can download the latest Intel Parallel Studio for parallel Fortran and C++ compilers, MKL libraries etc. These are known to speed up programs a lot.
+If you are a student in a university, you can download the latest Intel Parallel Studio for parallel Fortran and C++ compilers, MKL libraries etc for free. These are known to speed up programs a lot.
 
 1. Register yourself and download the ~4 GB file from https://registrationcenter.intel.com/en/ 
 2. Unpack it and enter it and then do $ sh install.sh
