@@ -1,4 +1,4 @@
-**Install Intel® Parallel Studio XE Cluster Edition for Linux:**
+# **Install Intel® Parallel Studio XE Cluster Edition for Linux:**
 
 If you are a student in a university, you can download the latest Intel Parallel Studio for parallel Fortran and C++ compilers, MKL libraries etc. These are known to speed up programs a lot.
 
@@ -9,7 +9,7 @@ If you are a student in a university, you can download the latest Intel Parallel
 5.  Voila! Now you can access all ifort, icc, mpicc, mpiifort, bleh bleh bleh. ^_^
 
 
-**Install openmpi Intel C++ and Fortran compilers:**
+# **Install openmpi Intel C++ and Fortran compilers:**
 
 We can continue using the mpi executables that come with the above Intel Parallel Studio, but I faced some issues initially while installing VASP solely with Intel MPI. So I switched over to using OpenMPI based mpi executables "wrapped" around the Intel Fortran and C++ compilers. (_Tip:_ mpiifort is an Intel Fortran based Intel MPI executable that comes prebuilt in the Studio, but mpifort is an OpenMPI compiler that can be wrapped around standard GNU Fortran or Intel compilers, as you wish )
 
