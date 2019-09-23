@@ -16,5 +16,21 @@
       2. `LAPACKLIB     = $(BLASLIB)`
       3. Then `make`
       4. If you get libopenblas (or some library) not found, then you need to install these. Do `sudo apt-get install liblapack-dev liblapack3 libopenblas-base libopenblas-dev`. Then again `make`.
+8. *Don’t know if it’s required* Download LAPACK from http://www.netlib.org/lapack/#_lapack_version_3_7_0 and install it as follows:
+   1. Extract it and go inside. `cp make.inc.example to make.inc`
+   2. Then do `make blaslib`
+   3. Then `make all`
+   4. _ERROR_TIP:_ If you get error “Makefile:469: recipe for target 'znep.out' failed”, try the following:
+      1. `ulimit -u unlimited`
+      2. `ulimit -s unlimited`
+      3. `sudo make all`
+      4. It worked!
+
+9. Go into ~/build/VASP_Lit/Vasp_5.3.5/vasp.5.lib and edit makefile.linux_ifc_P4. Change the flags, `FC = ifort; FFLAGS = -O1; FREE = -free for Intel compilers`
+10. In general, you would like to use a vendor supplied BLAS and LAPACK, so remove the lapack_double.o part from the makefile.
+11. Do `make -f makefile.linux_ifc_P4`  to build library, libdmy.a.
+12. `export INCLUDE=/opt/intel/mkl/include/intel64:/opt/intel/openmpi-icc/include:/opt/intel/composer_xe_2013.1.117/compiler/include/intel64/:$INCLUDE`
+13. Go into /home/mslab/build/VASP_Lit/Vasp_5.3.5 and make the following edits to makefile.linux_ifc_P4:
+   Specify MKLROOT=/opt/intel/mkl and do other changes as required like path of impi include files, BLAS library, LAPACK library etc. Copy makefile.iop.vasp.
 
    
