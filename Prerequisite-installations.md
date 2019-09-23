@@ -16,7 +16,7 @@ We can continue using the mpi executables that come with the above Intel Paralle
 1. For this to work, we need to install Intel Parallel Studio XE student edition which is free! It contains Intel compilers for C++ and fortran, icc and ifort. 
 2. Download OpenMPI latest version from its website: [OpenMPI](https://www.open-mpi.org/software/ompi/v4.0/) and then do the following:
    1. We will install all OpenMPI based executables in a custom directory so as not to interfere with the built-in mpi executables and libraries in your Ubuntu. So `mkdir openmpi-2.0.0-INTEL_17.0` (or any directory name of your choice)
-   1. Untar the downloaded OpenMPI package and do `./configure CC=icc CXX=icpc F77=ifort FC=ifort prefix=~/build/openmpi-2.0.0-INTEL_17.0`
+   1. Untar the downloaded OpenMPI package, enter and do `./configure CC=icc CXX=icpc F77=ifort FC=ifort prefix=~/build/openmpi-2.0.0-INTEL_17.0`
    2. `sudo bash`
    3. `make`
    4. `make install` 
