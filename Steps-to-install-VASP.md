@@ -31,6 +31,9 @@
 11. Do `make -f makefile.linux_ifc_P4`  to build library, libdmy.a.
 12. `export INCLUDE=/opt/intel/mkl/include/intel64:/opt/intel/openmpi-icc/include:/opt/intel/composer_xe_2013.1.117/compiler/include/intel64/:$INCLUDE`
 13. Go into /home/mslab/build/VASP_Lit/Vasp_5.3.5 and make the following edits to makefile.linux_ifc_P4:
-   Specify MKLROOT=/opt/intel/mkl and do other changes as required like path of impi include files, BLAS library, LAPACK library etc. Copy makefile.iop.vasp.
+   1. Specify `MKLROOT=/opt/intel/mkl` and do other changes as required like path of `impi` include files, BLAS library, LAPACK library etc.
+   2. `make -f makefile.linux_ifc_p4`
+   3. In case you need to make again do `make -f makefile.linux_ifc_p4 clean` first and then `make`
+
 
    
