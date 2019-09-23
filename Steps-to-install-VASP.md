@@ -10,3 +10,11 @@
    2. Library libopenblas_sandybridge-r0.2.18.a is created in /home/shreeja/build/OpenBLAS-0.2.18
    3. Then you can do `make PREFIX=/home/shreeja/build/OpenBLAS-0.2.19 install`
 
+7. Download ScaLAPACK from http://www.netlib.org/scalapack/ tarball and install it as follows:
+   1. Extract and go inside. Copy SLmake.inc.example to SLmake.inc and make following edits in it:
+      1. <`BLASLIB       = -L/home/mslab/build/OpenBLAS-0.2.19/lib -lopenblas`> <\br>
+      2. <`LAPACKLIB     = $(BLASLIB)`><\br>
+      3. Then `make`
+      4. If you get libopenblas (or some library) not found, then you need to install these. Do `sudo apt-get install liblapack-dev liblapack3 libopenblas-base libopenblas-dev`. Then again `make`.
+
+   
