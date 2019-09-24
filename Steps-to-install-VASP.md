@@ -26,7 +26,7 @@
       3. `sudo make all`
       4. It worked!
 
-9. Go into ~/build/VASP_Lit/Vasp_5.3.5/vasp.5.lib and edit makefile.linux_ifc_P4. Change the flags, `FC = ifort; FFLAGS = -O1; FREE = -free for Intel compilers`
+9. Untar VASP directories. Get into ~/build/VASP/Vasp_5.3.5/vasp.5.lib and edit the provided makefile.linux_ifc_P4. Change the flags, `FC = ifort; FFLAGS = -O1; FREE = -free` for Intel compilers
 10. In general, you would like to use a vendor supplied BLAS and LAPACK, so remove the lapack_double.o part from the makefile.
 11. Do `make -f makefile.linux_ifc_P4`  to build library, libdmy.a.
 12. `export INCLUDE=/opt/intel/mkl/include/intel64:/opt/intel/openmpi-icc/include:/opt/intel/composer_xe_2013.1.117/compiler/include/intel64/:$INCLUDE`
