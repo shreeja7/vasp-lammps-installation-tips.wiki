@@ -41,3 +41,6 @@ In the first line we test whether the Intel composer is installed by checking wh
    1. Refer to: http://stackoverflow.com/questions/3353119/how-to-force-openmpi-to-use-gcc-instead-of-icc-is-recompiling-openmpi-necessary and https://www.open-mpi.org/faq/?category=mpi-apps#override-wrappers-after-v1.0 
    2. Do `more /usr/share/openmpi/mpicc-wrapper-data.txt` to find out current compiler. Note if compiler=gcc. 
    3. To change this we need to do something like:  `export OMPI_CC=icc` and so on. (But this should not be a problem if  Steps 1 - 3 work fine.)
+
+
+_TIP_: I always try to install any new packages and software in a custom directory in my home directory, named as "build". So, all packages henceforth will be unpacked and made in this "build" directory.
