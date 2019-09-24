@@ -1,4 +1,4 @@
-
+There was a lot of trial and error and learning involved to arrive at the perfect makefile for VASP! Below are the steps I followed along with some important error solving tips. The final makefile for my system is attached in the repo for reference.
 
 1. Intel compiler suite and OpenMPI should have been installed (Refer to [Prerequisite-installations]( https://github.com/shreeja7/vasp-installation-etc/wiki/) in this document)
 2. Do `source /opt/intel/compilers_and_libraries_2017.0.098/linux/bin/compilervars.sh intel64` if not done earlier.
@@ -29,10 +29,14 @@
 9. In general, you would like to use a vendor supplied BLAS and LAPACK, so remove the lapack_double.o part from the makefile.
 10. Do `make -f makefile.linux_ifc_P4`  to build library, libdmy.a.
 11. `export INCLUDE=/opt/intel/mkl/include/intel64:/opt/intel/openmpi-icc/include:/opt/intel/composer_xe_2013.1.117/compiler/include/intel64/:$INCLUDE`
-12. After VASP library installation, get into /home/mslab/build/VASP_Lit/Vasp_5.3.5 and make the following edits to makefile.linux_ifc_P4:
+12. After VASP library build, get into /home/mslab/build/VASP_Lit/Vasp_5.3.5 and make the following edits to makefile.linux_ifc_P4:
    1. Specify `MKLROOT=/opt/intel/mkl` and do other changes as required like path of `impi` include files, BLAS library, LAPACK library etc.
    2. `make -f makefile.linux_ifc_p4`
    3. In case you need to make again do `make -f makefile.linux_ifc_p4 clean` first and then `make`
+   4. _ERROR_TIP:_ If you get an error like “unrecognized file byterecl lowercase blah blah” for mpif90, then it is due to mpif90 being wrapped over gfortran instead of ifort. To change this, toggle to Intel compilers by - `export OMPI_F77=ifort` and `export OMPI_FC=ifort` (Refer to [Prerequisite-installations]( https://github.com/shreeja7/vasp-installation-etc/wiki/)). To check, do `mpif90 --version`. It should show ifort for subsequent steps to work.
+
+13. 
+
 
 
    
