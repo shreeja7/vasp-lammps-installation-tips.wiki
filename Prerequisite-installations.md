@@ -35,8 +35,6 @@ We can continue using the mpi executables that come with the above Intel Paralle
 > `export I_MPI_F77=ifort` <br/>
 > `export I_MPI_F90=ifort` <br/>
 
-In the first line we test whether the Intel composer is installed by checking whether the compilervars.sh  file exists. Then we source the appropriate compiler and the openMPI version compiled with this compiler.  
-
 4. Also to change the compiler wrappers for mpicc, mpiifort, etc:
    1. Refer to: http://stackoverflow.com/questions/3353119/how-to-force-openmpi-to-use-gcc-instead-of-icc-is-recompiling-openmpi-necessary and https://www.open-mpi.org/faq/?category=mpi-apps#override-wrappers-after-v1.0 
    2. Do `more /usr/share/openmpi/mpicc-wrapper-data.txt` to find out current compiler. Note if compiler=gcc. 
