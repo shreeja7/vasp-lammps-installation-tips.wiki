@@ -4,18 +4,18 @@ There was a lot of trial and error and learning involved to arrive at the perfec
 2. Do `source /opt/intel/compilers_and_libraries_2017.0.098/linux/bin/compilervars.sh intel64` if not done earlier.
 3. `sudo apt-get install build-essential libfftw*`
 4.  `sudo apt-get install liblapack-dev liblapack3 libopenblas-base libopenblas-dev` to install/update the system libraries. You should use the BLAS and SCALAPACK libraries that come within the Intel Studio. Quickly search the libmkl libraries in the Intel installation directory and make sure they are there. Otherwise, if you want to use libraries from other source, follow these steps: 
-   1. Download OpenBLAS from http://www.openblas.net/
+   * Download OpenBLAS from http://www.openblas.net/
       1. Enter folder: `make FC=gfortran CC=gcc USE_THREAD=0 TARGET=SANDYBRIDGE`  (no space before sandybridge, mind you)
       2. Library libopenblas_sandybridge-r0.2.18.a is created in /home/shreeja/build/OpenBLAS-0.2.18
       3. Then you can do `make PREFIX=/home/shreeja/build/OpenBLAS-0.2.19 install`
 
-   2. Download ScaLAPACK from http://www.netlib.org/scalapack/ tarball and install it as follows:
+   * Download ScaLAPACK from http://www.netlib.org/scalapack/ tarball and install it as follows:
       1. Extract and go inside. Copy SLmake.inc.example to SLmake.inc and make following edits in it:
          1. `BLASLIB       = -L/home/mslab/build/OpenBLAS-0.2.19/lib -lopenblas`
          2. `LAPACKLIB     = $(BLASLIB)`
          3. Then `make`
          4. If you get libopenblas (or some library) not found, then you need to install these. Do `sudo apt-get install liblapack-dev liblapack3 libopenblas-base libopenblas-dev`. Then again `make`.
-   3. *Don’t know if it’s required* Download LAPACK from http://www.netlib.org/lapack/#_lapack_version_3_7_0 and install it as follows:
+   * *Don’t know if it’s required* Download LAPACK from http://www.netlib.org/lapack/#_lapack_version_3_7_0 and install it as follows:
       1. Extract it and go inside. `cp make.inc.example to make.inc`
       2. Then do `make blaslib`
       3. Then `make all`
