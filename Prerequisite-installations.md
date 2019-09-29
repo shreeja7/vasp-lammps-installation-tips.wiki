@@ -3,7 +3,7 @@
 If you are a student in a university, you can download the latest Intel Parallel Studio for parallel Fortran and C++ compilers, MKL libraries etc for free. These are known to speed up programs a lot.
 
 1. Register yourself and download the ~4 GB file from https://registrationcenter.intel.com/en/ 
-2. Unpack it and enter it and then do $ sh install.sh
+2. Unpack it and enter it and then `sh install.sh`
 3. Follow all directions, give the license number as mentioned in webpage/email you receive after registration and continue.
 4. After it’s done, edit ~/.bashrc file or /etc/bash.bashrc (take a backup first) for all users and write this:  `export PATH=$PATH:/opt/intel/compilers_and_libraries_2017/linux/bin/intel64:/opt/intel/impi/2017.0.098/intel64/bin` (_TIP:_ Always do `source ~/.bashrc` everytime you make changes to .bashrc, for the changes to be effective in the same old terminal window. bashrc only loads when a new terminal is opened)
 5.  Voila! Now you can access all ifort, icc, mpicc, mpiifort, bleh bleh bleh. ^_^
@@ -15,7 +15,7 @@ We can continue using the mpi executables that come with the above Intel Paralle
 
 1. For this to work, we need to install Intel Parallel Studio XE student edition which is free! It contains Intel compilers for C++ and fortran, icc and ifort. 
 2. Download OpenMPI latest version from its website: [OpenMPI](https://www.open-mpi.org/software/ompi/v4.0/) and then do the following:
-   1. We will install all OpenMPI based executables in a custom directory so as not to interfere with the built-in mpi executables and libraries in your Ubuntu. So `mkdir openmpi-2.0.0-INTEL_17.0` (or any directory name of your choice)
+   1. We will install all OpenMPI based executables in a custom directory so as not to interfere with the built-in mpi executables and libraries in your Ubuntu. So `mkdir ~/build/openmpi-2.0.0-INTEL_17.0` (or any directory name of your choice)
    1. Untar the downloaded OpenMPI package, enter and do `./configure CC=icc CXX=icpc F77=ifort FC=ifort prefix=~/build/openmpi-2.0.0-INTEL_17.0`
    2. `sudo bash`
    3. `make`
