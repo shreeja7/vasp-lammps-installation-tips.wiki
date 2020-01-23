@@ -24,7 +24,7 @@
 3.	Copy contents of VTST code to Vasp folder. It will replace chain.F file. Accept the replacement
 4.	Then in winning makefile type these before `chain.o`:  
 	`bfgs.o dynmat.o  instanton.o  lbfgs.o sd.o cg.o dimer.o bbm.o fire.o lanczos.o neb.o  qm.o opt.o`
-5.	Then do a clean recompiling of vasp (for ex- `make -f makefile.linux_ifcP4`)
+5.	Then do a clean recompiling of vasp (for ex- `make distclean` and then `make -f makefile.linux_ifcP4`)
 6.	Yay! VTST also good.
 7.	But remember to do `ulimit -u unlimited` and `ulimit -s unlimited` before running VASP to avoid SISEGV segmentation faults. Oh, and also, I found the golden rule ----- “always use <1 core/atom”!
 8.	^_^
