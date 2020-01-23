@@ -1,4 +1,4 @@
-There was a lot of trial and error and learning involved to arrive at the perfect makefile for VASP! Below are the steps I followed along with some important error solving tips. **The final makefile for my system is attached in the repo for reference.**
+There was a lot of trial and error and learning involved to arrive at the perfect makefile for VASP! Below are the steps I followed along with some important error solving tips. **The final [makefile](https://github.com/shreeja7/vasp-installation-etc/blob/master/makefile.VASP5.3.linux_ifc_P4-2019) for my system is attached in the repo for reference.**
 
 1. Intel compiler suite and OpenMPI should have been installed (Refer to [Prerequisite-installations]( https://github.com/shreeja7/vasp-installation-etc/wiki/) in this document)
 2. Do `source /opt/intel/compilers_and_libraries_2017.0.098/linux/bin/compilervars.sh intel64` if not done earlier.
