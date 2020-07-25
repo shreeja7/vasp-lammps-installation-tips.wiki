@@ -1,4 +1,4 @@
-I made this Wiki to list down the steps to install various popular Computational Materials Science codes. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. Also, notice how most of my issues were around which compiler the MPI uses and pointing to the correct libraries (I learnt it all on the fly, so things might sound repetitive). However, most steps are generic and should work unless the packages are drastically changed. 
+I made this Wiki to list down the steps to install various popular Computational Materials Science codes, mostly DFT and MD. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. Also, notice how most of my issues were around which compiler the MPI uses and pointing to the correct libraries (I learnt it all on the fly, so things might sound repetitive). However, most steps are generic and should work unless the packages are drastically changed. 
 
 I hope it helps anyone who is starting with these packages and facing problems with installation!
 
