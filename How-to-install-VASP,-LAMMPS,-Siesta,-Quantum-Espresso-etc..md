@@ -16,6 +16,9 @@ A small guide to this Wiki:
 - [Steps to install Siesta with tbtrans](#steps-to-install-siesta)
    * [Install parallel tbtrans with netcdf support](#install-parallel-tbtrans-with-netcdf-support)
 - [Steps to install Quantum Espresso](#steps-to-install-quantum-espresso-old-version)
+- [Steps to install Abinit](#steps-to-install-abinit)
+- [Steps to install Gollum-2](#steps-to-install-gollum-2)
+- [Steps to install conda and pymatgen](#steps-to-install-conda-and-pymatgen)
 - [Steps to install Pymatgen (Python Materials Genomics) using python3.5](#steps-to-install-pymatgen-python-materials-genomics-using-python35)
 
 
@@ -417,6 +420,34 @@ Add .c to list of .SUFFIXES:
 17.	Save this arch.make in the Obj directory. Saved it as `arch.make.FORTBTRANS`
 18.	**Serial tbtrans takes 40000 seconds but the parallel version takes only 300 seconds!Yayy!**
 
+# Steps to install Abinit
+1.	Download Abinit from website. Untar it by tar -xvzf abinit-8.10.3.tar.gz
+2.	`mkdir tmp` Enter it and `prefix="/data/EXTERNAL/mihir/build/abinit-dir"  CC="icc" CXX="cpp" FC="gfortran" enable_mpi="yes" enable_mpi_io="yes"  with_mpi_prefix="/data/EXTERNAL/mihir/build/openmpi-3.0.0-intelv17.0" with_linalg_flavor="mkl" with_linalg_incs="-I${MKLROOT}/include" with_linalg_libs="-L${MKLROOT}/lib/intel64 -Wl,--start-group  -lmkl_intel_lp64 -lmkl_sequential -lmkl_core -Wl,--end-group -lpthread -lm -ldl"`
+3.	Check out `doc/build/config-examples/ubu_intel_17.0_openmpi.ac` for clues
+
+# Steps to install Gollum-2
+1.	Check if matlab runtime compiler is there. If not, install as instructed in https://in.mathworks.com/help/compiler/install-the-matlab-runtime.html#bvf6bih-4
+2.	If MATLAB is installed in your system, check location of MCR runtime. Run matlab in terminal. At prompt type,  `>>mcrinstaller`. It shows the location of MCRInstaller: /usr/local/MATLAB/R2015b/toolbox/compiler/deploy/glnxa64/MCRInstaller.zip. I don’t know if we should install this (maybe it can tamper with existing MATLAB)
+3.	So, download MATLAB MCR_R2017a from website. Unzip it. We will install this MCR in the local user account without sudo rights.
+4.	Do `$ ./install -v -mode silent -agreeToLicense yes -destinationFolder /home/shreeja/`
+5.	A new directory `/home/shreeja/v92` is created. This is the MCR root now. 
+6.	Gollum executable is a standalone. We can directly run it. Do `$ ./run_gollum.sh /home/shreeja/v92`
+7.	Edit `~/.bashrc` to include:
+```
+MCR_ROOT=/home/shreeja
+XAPPLRESDIR=$MCR_ROOT/v92/X11/app-defaults
+```
+8.	But, changing the LD_LIBRARY_PATH variables as mentioned in the README caused symbol lookup errors in certain commands like vim. So, not doing that. In case Gollum does not run, will do:
+`export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MCR_ROOT/v92/runtime/glnxa64:$MCR_ROOT/v92/bin/glnxa64:$MCR_ROOT/v92/sys/os/glnxa64:$MCR_ROOT/v92/sys/opengl/lib/glnxa64`
+9.	Done
+
+# Steps to install Anaconda and pymatgen
+1.	Download Anaconda installer for Linux from: https://www.anaconda.com/download/#linux (it will be a .sh file)
+2.	Run it using $ sh Anaconda-000.sh
+3.	Answer whatever it asks
+4.	Do `$source ~/.bashrc` to set the conda paths etc
+5.	Conda is ready! It installs python3.6 in my case. So, whenever I type python, it shows this version. Cool!
+6.	Make sure you are connected to the internet. Then install pymatgen using `$ conda install --channel matsci pymatgen`. Will take some time
 
 
 # Steps to install Pymatgen (Python Materials Genomics) using python3.5
