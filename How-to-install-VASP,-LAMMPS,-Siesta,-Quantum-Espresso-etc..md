@@ -1,4 +1,4 @@
-I made this Wiki to list down some steps to install various popular Computational Materials Science codes. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. Also, notice how most of my issues were around which compiler the MPI uses and pointing to the correct libraries (I learnt it all on the fly, so things might sound repetitive). However, most steps are generic and should work unless the packages are drastically changed. 
+I made this Wiki to list down the steps to install various popular Computational Materials Science codes. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. Also, notice how most of my issues were around which compiler the MPI uses and pointing to the correct libraries (I learnt it all on the fly, so things might sound repetitive). However, most steps are generic and should work unless the packages are drastically changed. 
 
 I hope it helps anyone who is starting with these packages and facing problems with installation!
 
@@ -13,7 +13,10 @@ A small guide to this Wiki:
    * [Linux](#linux)
    * [Windows](#windows)
      + [Steps to install Cygwin in Windows (obviously)](#steps-to-install-cygwin-in-windows-obviously)
+- [Steps to install Siesta with tbtrans](#steps-to-install-siesta)
+   * [Install parallel tbtrans with netcdf support](#install-parallel-tbtrans-with-netcdf-support)
 - [Steps to install Quantum Espresso](#steps-to-install-quantum-espresso-old-version)
+- [Steps to install Pymatgen (Python Materials Genomics) using python3.5](#steps-to-install-pymatgen-python-materials-genomics-using-python35)
 
 
 
@@ -202,18 +205,18 @@ LIBS   =  -L$(LIBDIR) -lmkl_core -lmkl_intel_lp64 -lmkl_sequential -lpthread
 
 # Steps to install Quantum Espresso (old version)
 
-1.	Download QE version 5.4.0 (espresso-5.4.0.tar.gz) from: https://www.quantum-espresso.org/download
+1. Download QE version 5.4.0 (espresso-5.4.0.tar.gz) from: https://www.quantum-espresso.org/download
 ```
 $ sudo apt-get install liblapack-dev fftw-dev build-essential fftw3-dev gfortran
 $ cd ~/build/espresso-5.4.0
 $ ./configure
 $ make all 
 ```
-#(Psst, don’t be lazy and `make -j12 all`. It doesn’t work)
-2.	For additional programs, we do `$ make w90`, `$ make plumed` etc as necessary.
-3.	Go into PW/examples and run `$ ./run_all_examples` to test your installation
-4.	All the executables are kept in the ~/build/espresso-5.4.0/bin folder.
-5.	Voila! Use any of the executables for your work. ^_^
+2. (Psst, don’t be lazy and `make -j12 all`. It doesn’t work).
+3. For additional programs, we do `$ make w90`, `$ make plumed` etc as necessary.
+4. Go into PW/examples and run `$ ./run_all_examples` to test your installation
+5. All the executables are kept in the ~/build/espresso-5.4.0/bin folder.
+6. Voila! Use any of the executables for your work. ^_^
 
 # Steps to install LAMMPS
 ## Linux
@@ -326,5 +329,111 @@ MPI_LIBS = -L/home/mslab/build/openmpi-2.0.0-INTEL_17.0/lib -lmpi
 LIBS = -Wl,-Bstatic -Wl,--start-group $(BLAS_LIBS) $(SCALAPACK_LIBS) $(BLACS_LIBS) $(LAPACK_LIBS) -Wl,--end-group -Wl,-Bdynamic $(MPI_LIBS) -qopenmp
 #LIBS =  $(BLAS_LIBS) $(SCALAPACK_LIBS) $(BLACS_LIBS) $(LAPACK_LIBS)  $(MPI_LIBS) -qopenmp
 ```
+## Install parallel tbtrans with netcdf support
+1.	Install zlib, HDF5 with parallel I/O and finally NetCDF
+2.	Note: Keep in mind the c and fortran compilers used to compile your computer’s mpi compiler. In my case mpicc, mpifort are the openMPI compilers built around Intel C and Fortran compilers (icc and ifort). We have to maintain this consistently throughout all the following makes.
+3.	Ok, so this compilation is not easy at all. It differs from instance to instance. I am going to write down a few pointers during installation that one should look out for.
+4.	Installation sequence to follow: zlib -> curl -> hdf5 -> NetCDF -> NetCDF Fortran -> tbtrans
+5.	Every time you think you messed something up, do this: `make uninstall`, `make distclean`. Then recompile. Keep checking `config.log` for clues to what went wrong.
+6.	First set the environment variables to Intel compilers:
+```
+export CC=mpicc
+export CXX=mpicxx
+export CFLAGS='-O3 -xHost -ip -no-prec-div -static-intel'
+export CXXFLAGS='-O3 -xHost -ip -no-prec-div -static-intel'
+export F77=mpifort
+export FC=mpifort
+export F90=mpifort
+export FFLAGS='-O3 -xHost -ip -no-prec-div -static-intel'
+export CPP='icc -E'
+export CXXCPP='icpc -E'
+CPPFLAGS='-I/home/shreeja/local/include -L/home/shreeja/local/lib'
+LDFLAGS=’-L/home/shreeja/local/lib’
+```
+7.	### Install zlib
+     1.	Download zlib from https://zlib.net/zlib-1.2.11.tar.gz
+     2.	Untar using  `$ tar -xvzf zlib-1.2.3.tar.gz` and enter.
+     3.	Do `$ ./configure --prefix=/home/shreeja/local/`
+     4.	`$make install`
+     5.	If it gives permission error, try sudo. But it might make programs like apt-get depend on libimf.so (provided by Intel). The workaround is to install zlib in a custom directory like /home/shreeja/local on which you can freely give permissions. -_-
+8.	Install curl with zlib:
+     1. Download from https://curl.haxx.se/download/curl-7.61.0.tar.gz
+     2.	Extract and enter
+     3.	`$ ./configure --with-zlib=/home/shreeja/local  --prefix=/home/shreeja/local/`
+     4.	`$ make`
+     5.	`$ make install`
+     6.	Make sure libcurl library is present in /home/shreeja/local/lib after installation
+9.	### Install HDF5 parallel:
+     1.	Download hdf5-1.8.13. Untar and enter.
+     2.	`./configure --enable-parallel --prefix=/home/shreeja/local/ --enable-fortran --disable-shared --enable-cxx --enable-fortran2003 --enable-unsupported --with-zlib=/home/shreeja/local`
+     3.	Then `$ make`
+     4.	`$ make check`
+     5.	`$ make install`
+     6.	Verify by checking `libhdf5.settings`. It should have Fortran and C compilers. `Parallel HDF5: yes, I/O filters (external): deflate(zlib),
+10.	Install NetCDF-C with hdf5 and parallel enabled
+     1.	Download NetCDF-C v4.6.1. Extract and enter
+     2.	`./configure --enable-shared --enable-parallel-tests --disable-filter-testing --enable-dap --with-hdf5=/home/shreeja/local --prefix=/home/shreeja/local CPPFLAGS='-I/home/shreeja/local/include -L/home/shreeja/local/lib' LDFLAGS='-L/home/shreeja/local/lib'`
+     3.	If you get configure error: z library not found, check libz.so is present in /home/shreeja/local/lib and make sure -L/home/shreeja/local/lib is passed to the compiler. I just added this line to CPPFLAGS variable because somehow setting LDFLAGS was not working. -_-
+     4.	Then `$ make check`
+     5.	Then `$ sudo make install`
+     6.	If your parallel hdf5 is successfully compiled, you should see the following tags on doing `$ ./nc-config –all`
+```
+--has-nc4   -> yes
+--has-hdf5  -> yes
+--flibs     -> -L/home/shreeja/local/lib -lnetcdff -L/home/shreeja/local/lib -lnetcdf -lnetcdf -lnetcdf
+ --has-f90   -> no
+ --has-f03   -> yes
+```
+11.	There is a catch. The above options might not all appear in the first install. Only after installing netcdf-fortran it appears. 
+12.	Install NetCDF-Fortran v4.4.4 parallel enabled
+     1.	Download, extract and enter.
+     2.	`./configure --prefix=/home/shreeja/local --enable-shared --enable-dap CPPFLAGS='-I/home/shreeja/local/include -L/home/shreeja/local/lib' LDFLAGS='-L/home/shreeja/local/lib'`
+     3.	`$ make `
+     4.	`$ make install`
+     5.	Check `./nf-config` for following flags:
+```
+--has-f90   -> no
+--has-f03   -> yes
+--has-nc2   -> no
+--has-nc4   -> yes
+```
+13.	Edit arch.make file in siesta/Obj/ and add following lines:
+```
+NETCDF_LIBS = -L/usr/local/lib -lnetcdff -lnetcdf -lhdf5_fortran -lhdf5_hl -lhdf5 -lz -lcurl
+COMP_LIBS = libncdf.a
+LIBS = -Wl,-Bstatic -Wl,--start-group $(BLAS_LIBS) $(SCALAPACK_LIBS) $(BLACS_LIBS) $(LAPACK_LIBS)  -Wl,--end-group -Wl,-Bdynamic $(MPI_LIBS) $(NETCDF_LIBS) $(COMP_LIBS) –qopenmp
+NETCDF_ROOT = /home/nayakgroup/local
+NETCDF_INCFLAGS = -I$(NETCDF_ROOT)/include
+INCFLAGS= $(NETCDF_INCFLAGS)
+atom.o: atom.F
+	$(FC) -c $(FFLAGS_DEBUG) $(INCFLAGS) $(FPPFLAGS) $(FPPFLAGS_fixed_F) $< 
+state_analysis.o: state_analysis.F
+	$(FC) -c $(FFLAGS_DEBUG) $(INCFLAGS) $(FPPFLAGS) $(FPPFLAGS_fixed_F) $<
+```
+Add .c to list of .SUFFIXES:
+14.	Get into siesta-4.1-b3/Util/TS/TBtrans and do `$ make tbtrans`
+15.	If anything about `nc_***` symbol not recognized comes up, means netcdf install is not ok or INCLUDE flags are not set to correct location of netcdf header files. Go back and recompile EVERYTHING. Ughh!
+16.	Finally done!
+17.	Save this arch.make in the Obj directory. Saved it as `arch.make.FORTBTRANS`
+18.	**Serial tbtrans takes 40000 seconds but the parallel version takes only 300 seconds!Yayy!**
+
+
+
+# Steps to install Pymatgen (Python Materials Genomics) using python3.5
+1.	The default python version in ubuntu is 2.7.x which is not adequate for pymatgen and other complex modules
+2.	It is also not advisable at all to change this default python installation. So, we need to create a virtual environment for the python v3.5 and then install whatever we want in that virtual environment
+3.	`$ sudo pip install virtualenv`
+4.	`$ ls /usr/bin/python*`
+5.	`$ mkdir ~/build/python3.5_virtualenv`
+6.	Do `$ virtualenv -p /usr/bin/python3.5 python3.5_virtualenv` to shift the python3.5 to your man-made virtual environment
+7.	Then we need to activate this virtual env by doing `$ source ~/build/python3.5_virtualenv/bin/activate`. This will change the command prompt to “(python3.5_virtualenv) shreeja@shreeja-Precision-Tower-7910:~/build$” 
+8.	We can then install any module using pip install ...
+9.	To deactivate the virtual environment, do `$ deactivate`.
+10.	Refer to this link for more: http://docs.python-guide.org/en/latest/dev/virtualenvs/ 
+
+OR (if you have installed Anaconda in your system)
+1.	Use conda: `$ conda create --shreeja my_pymatgen python`. It will install all dependencies for pymatgen.
+2.	Then activate this new environment `$conda activate my_pymatgen`
+3.	To use pymatgen, work in this environment.
 
 
