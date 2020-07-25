@@ -1,6 +1,19 @@
-# Welcome to the vasp-installation-etc Wiki!
+# Installation steps and tricks for VASP, LAMMPS, Siesta etc.
 
-I made this Wiki to list down some steps to install various Computational Materials Science software/packages/codes. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. However, most steps are generic and should work unless the packages are drastically changed. I also hope it helps anyone who is starting with materials simulations and facing problems with installation!
+I made this Wiki to list down some steps to install various Computational Materials Science codes. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. However, most steps are generic and should work unless the packages are drastically changed. 
+
+I hope it helps anyone who is starting with these packages and facing problems with installation!
+
+A small guide to this Wiki:
+1. Pre-requisite installations to set up your system
+   1. Install Intel® Parallel Studio XE Cluster Edition for Linux
+   2. Install OpenMPI with Intel C++ and Fortran compilers
+2. Steps to install VASP
+   1. Install VASP with Wannier
+   2. Install VASP with VTST
+
+
+
 
 # **Install Intel® Parallel Studio XE Cluster Edition for Linux:**
 
@@ -47,7 +60,7 @@ We can continue using the mpi executables that come with the above Intel Paralle
 
 _TIP_: I always try to install any new packages and software in a custom directory in my home directory, named as "build". So, all packages henceforth will be unpacked and made in this "build" directory.
 
-STeps to install VASP
+# **Steps to install VASP**
 
 There was a lot of trial and error and learning involved to arrive at the perfect makefile for VASP! Below are the steps I followed along with some important error solving tips. **The final [makefile](https://github.com/shreeja7/vasp-installation-etc/blob/master/makefile.VASP5.3.linux_ifc_P4-2019) for my system is attached in the repo for reference.**
 
@@ -145,7 +158,7 @@ The following steps are some hints to resolve errors during the make if you are 
 
    
 
-## **To install Wannier**
+## **Install VASP with Wannier**
 1.	Download Wannier90 from  http://www.wannier.org/download.html
 2.	Extract and enter.
 3.	`cp ./config/make.sys.ifort ./make.sys` (replace "sys" with "inc" for wannier90-2.1)
@@ -162,7 +175,7 @@ The following steps are some hints to resolve errors during the make if you are 
 8.	Recompile VASP. It works! Wannier90 is installed
 
   
-## **To install VTST**  
+## **Install VASP with VTST**  
 1. Download codes from http://theory.cm.utexas.edu/vtsttools/download.html and extract it in build  
 2.	Change the main.F file in vasp folder:
 	> `CALL CHAIN_FORCE(T_INFO%NIONS,DYN%POSION,TOTEN,TIFOR, &  
