@@ -22,6 +22,7 @@ A small guide to this Wiki:
   * [Steps to install phonopy (This is from a previous older attempt. Both should work presumably)](#steps-to-install-phonopy-this-is-from-a-previous-older-attempt-both-should-work-presumably)
 - [Steps to install ShengBTE](#steps-to-install-shengbte)
 - [Steps to install thirdorder.py](#steps-to-install-thirdorderpy)
+- [Steps to install phono3py](#steps-to-install-phono3py)
 
 **Molecular Dynamics packages:**
 - [Steps to install LAMMPS](#steps-to-install-lammps)
