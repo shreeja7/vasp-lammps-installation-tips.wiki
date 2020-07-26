@@ -604,7 +604,7 @@ more
 4.	If virtualenv command is not found when executing, add virtualenv.exe’s location to the environment variable PATH.
 5.	Create a virtual environment to run AWS, apc-ve. Do > `virtualenv %USERPROFILE%\apc-ve`
 6.	Activate the new virtualenv. Do > `%USERPROFILE%\apc-ve\Scripts\activate`
-7.	> `pip install --upgrade aws-parallelcluster`
+7.	`pip install --upgrade aws-parallelcluster`
 8.	Do > `pcluster version` to check if its installed.
 
 
