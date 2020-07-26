@@ -1,25 +1,32 @@
-I made this Wiki to list down the steps to install various popular Computational Materials Science codes, mostly DFT and MD. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. Also, notice how most of my issues were around which compiler the MPI uses and pointing to the correct libraries (I learnt it all on the fly, so things might sound repetitive). However, most steps are generic and should work unless the packages are drastically changed. 
+I made this Wiki to list down the steps to install various popular Computational Materials Science codes, mostly DFT and MD in parallel. Since these instructions are taken from my learning notes (sometimes a couple of years old), all the steps might not work for latest versions. Also, notice how most of my issues were around which compiler the MPI uses and pointing to the correct libraries (I learnt it all on the fly, so things might sound repetitive). However, most steps are generic and should work unless the packages are drastically changed. 
 
 I hope it helps anyone who is starting with these packages and facing problems with installation!
 
 A small guide to this Wiki:
-- [Pre-requisite installations to set up your system](#pre-requisite-installations)
-   * [Install Intel® Parallel Studio XE Cluster Edition for Linux](#install-intel-parallel-studio-xe-cluster-edition-for-linux)
-   * [Install OpenMPI with Intel C++ and Fortran compilers](#install-openmpi-with-intel-c-and-fortran-compilers)
+
+[**Pre-requisite installations to set up your system**](#pre-requisite-installations)
+  * [Install Intel® Parallel Studio XE Cluster Edition for Linux](#install-intel-parallel-studio-xe-cluster-edition-for-linux)
+  * [Install OpenMPI with Intel C++ and Fortran compilers](#install-openmpi-with-intel-c-and-fortran-compilers)
+
+**DFT packages:** 
 - [Steps to install VASP](#steps-to-install-vasp)
    * [Install VASP with Wannier](#install-vasp-with-wannier)
    * [Install VASP with VTST](#install-vasp-with-vtst)
-- [Steps to install LAMMPS](#steps-to-install-lammps)
-   * [Linux](#linux)
-   * [Windows](#windows)
-     + [Steps to install Cygwin in Windows (obviously)](#steps-to-install-cygwin-in-windows-obviously)
 - [Steps to install Siesta with tbtrans](#steps-to-install-siesta)
    * [Install parallel tbtrans with netcdf support](#install-parallel-tbtrans-with-netcdf-support)
 - [Steps to install Quantum Espresso](#steps-to-install-quantum-espresso-old-version)
 - [Steps to install Abinit](#steps-to-install-abinit)
 - [Steps to install Gollum-2](#steps-to-install-gollum-2)
+
+**Molecular Dynamics packages:**
+- [Steps to install LAMMPS](#steps-to-install-lammps)
+   * [On Linux](#on-linux)
+   * [On Windows](#on-windows)
+
+**Post-processing and Visualization:**
 - [Steps to install conda and pymatgen](#steps-to-install-conda-and-pymatgen)
 - [Steps to install Pymatgen (Python Materials Genomics) using python3.5](#steps-to-install-pymatgen-python-materials-genomics-using-python35)
+- [Steps to install Cygwin in Windows (obviously)](#steps-to-install-cygwin-in-windows-obviously)
 
 
 
@@ -73,6 +80,8 @@ We can continue using the mpi executables that come with the above Intel Paralle
 
 _TIP_: I always try to install any new packages and software in a custom directory in my home directory, named as "build". So, all packages henceforth will be unpacked and made in this "build" directory.
 
+***
+
 # Steps to install VASP
 
 There was a lot of trial and error and learning involved to arrive at the perfect makefile for VASP! Below are the steps I followed along with some important error solving tips. **The final [makefile](https://github.com/shreeja7/vasp-installation-etc/blob/master/makefile.VASP5.3.linux_ifc_P4-2019) for my system is attached in the repo for reference.**
@@ -121,55 +130,6 @@ The following steps are some hints to resolve errors during the make if you are 
 4. _TIP:_ Also in the FFLAGS use -shared_intel instead of -i_dynamic for ifort 17.0.0
 5. Do `make -f makefile.linux_ifc_p4`
 6. _ERROR_TIP_: OK, so it didn’t work. Tests ran fine, but on running MY program , I get “Fatal error in PMPI_Alltoallv: Other MPI error, error stack:”. I don’t know what it means even after scouring Google for answers. So, I am going to recompile VASP using OpenMPI compiler mpif90 instead of the Intel provided one. Modify PATH to 1st have openMPI/bin path. Changed -lmkl_blacs_intelmpi_lp64 back to -lmkl_blacs_openmpi_lp64. It works!
-
-   There was a lot of trial and error and learning involved to arrive at the perfect makefile for VASP! Below are the steps I followed along with some important error solving tips. **The final [makefile](https://github.com/shreeja7/vasp-installation-etc/blob/master/makefile.VASP5.3.linux_ifc_P4-2019) for my system is attached in the repo for reference.**
-
-1. Intel compiler suite and OpenMPI should have been installed (Refer to [Prerequisite-installations](#pre-requisite-installations)
-2. Do `source /opt/intel/compilers_and_libraries_2017.0.098/linux/bin/compilervars.sh intel64` if not done earlier.
-3. `sudo apt-get install build-essential libfftw*`
-4.  `sudo apt-get install liblapack-dev liblapack3 libopenblas-base libopenblas-dev` to install/update the system libraries. You should use the BLAS and SCALAPACK libraries that come within the Intel Studio. Search the libmkl libraries in the Intel installation directory (something like /opt/intel/compilers_and_libraries_2017.0.098/linux/mkl/lib/intel64/) and make sure they are there. Otherwise, if you want to use libraries from other source, follow the below steps: 
-   * Download OpenBLAS from http://www.openblas.net/
-      1. Enter folder: `make FC=gfortran CC=gcc USE_THREAD=0 TARGET=SANDYBRIDGE`  (no space before sandybridge, mind you)
-      2. Library libopenblas_sandybridge-r0.2.18.a is created in /home/shreeja/build/OpenBLAS-0.2.18
-      3. Then you can do `make PREFIX=/home/shreeja/build/OpenBLAS-0.2.19 install`
-
-   * Download ScaLAPACK from http://www.netlib.org/scalapack/ tarball and install it as follows:
-      1. Extract and go inside. Copy SLmake.inc.example to SLmake.inc and make following edits in it:
-         1. `BLASLIB       = -L/home/shreeja/build/OpenBLAS-0.2.19/lib -lopenblas`
-         2. `LAPACKLIB     = $(BLASLIB)`
-         3. Then `make`
-         4. If you get libopenblas (or some library) not found, then you need to install these. Do `sudo apt-get install liblapack-dev liblapack3 libopenblas-base libopenblas-dev`. Then again `make`.
-   * *Don’t know if it’s required* Download LAPACK from http://www.netlib.org/lapack/#_lapack_version_3_7_0 and install it as follows:
-      1. Extract it and go inside. `cp make.inc.example to make.inc`
-      2. Then do `make blaslib`
-      3. Then `make all`
-      4. _ERROR_TIP:_ If you get error “Makefile:469: recipe for target 'znep.out' failed”, try the following:
-         1. `ulimit -u unlimited`
-         2. `ulimit -s unlimited`
-         3. `sudo make all`
-         4. It worked!
-
-5. Untar VASP directories. Get into ~/build/Vasp_5.3.5/vasp.5.lib and edit the provided makefile.linux_ifc_P4. Change the flags, `FC = ifort; FFLAGS = -O1; FREE = -free` for Intel compilers
-6. In general, you would like to use a vendor supplied BLAS and LAPACK, so remove the lapack_double.o part from the makefile.
-7. Do `make -f makefile.linux_ifc_P4`  to build library, libdmy.a.
-8. Check that the environment variables, PATH, LD_LIBRARY_PATH, INCLUDE point towards Intel and OpenMPI libraries. If not do something like `export INCLUDE=/opt/intel/mkl/include/intel64:/opt/intel/openmpi-icc/include:/opt/intel/composer_xe_2013.1.117/compiler/include/intel64/:$INCLUDE`
-9. After VASP library build, get into /home/shreeja/build/VASP_Lit/Vasp_5.3.5 and make the following edits to makefile.linux_ifc_P4:
-   1. Specify `MKLROOT=/opt/intel/mkl` and do other changes as required like path of `impi` include files, BLAS library, LAPACK library etc.
-   2. `make -f makefile.linux_ifc_p4`
-   3. In case you need to make again do `make -f makefile.linux_ifc_p4 clean` first and then `make`
-   4. _ERROR_TIP:_ If you get an error like “unrecognized file byterecl lowercase blah blah” for mpif90, then it is due to mpif90 being wrapped over gfortran instead of ifort. To change this, toggle to Intel compilers by - `export OMPI_F77=ifort` and `export OMPI_FC=ifort` (Refer to [Prerequisite-installations](#pre-requisite-installations). To check, do `mpif90 --version`. It should show ifort for subsequent steps to work.
-   5. _ERROR_TIP:_ If you get an error like “make: *** No rule to make target '/opt/intel/mkl/interfaces/fftw3xf/libfftw3xf_intel.a’”, go into /opt/intel/mkl/interfaces/fftw3xf and do `sudo -E env "PATH=$PATH" make libintel64 compiler=intel` or `make libintel64 compiler=intel` if you don't have sudo permissions. (PS: Don’t know if this is going to work. Fingers crossed) (Later: It works!)
-
-The following steps are some hints to resolve errors during the make if you are writing the makefile from scratch. As a beginner, I started with trying to compile using Intel MPI but couldn't, so switched over to OpenMPI based. Skip these steps if you are using the makefile from the repo here.
-
-1. _ERROR_TIP:_ If you get an error like “chi_base.F cannot compile: this module file was not generated by any release of this compiler”, it means some conflict with mpi compilation, wrappers blah blah etc. One workaround is to change the mpif90 in your makefile to mpiifort. :D Voila! chi_base.F compiles
-2. _ERROR_TIP:_ If you get error like: “libmkl_blacs_openmpi_lp64.so: undefined reference to `ompi_mpi_comm_null'”, change -lmkl_blacs_openmpi_lp64 to -lmkl_blacs_intelmpi_lp64.
-3. _ERROR_TIP:_ Next, I got a vague error as “recipe for target vasp failed” without telling what the error is. (Later: actually the error was right in front. It was “wannier_interpol.f90:(.text+0x0): multiple definition of `util._' wannier_interpol.o:wannier_interpol.f90:(.text+0x0): first defined here”). The multiple definition error was due to writing the same .o more than once in SOURCE. wannier_interpol.o was written twice. Smh
-4. _TIP:_ Also in the FFLAGS use -shared_intel instead of -i_dynamic for ifort 17.0.0
-5. Do `make -f makefile.linux_ifc_p4`
-6. _ERROR_TIP_: OK, so it didn’t work. Tests ran fine, but on running MY program , I get “Fatal error in PMPI_Alltoallv: Other MPI error, error stack:”. I don’t know what it means even after scouring Google for answers. So, I am going to recompile VASP using OpenMPI compiler mpif90 instead of the Intel provided one. Modify PATH to 1st have openMPI/bin path. Changed -lmkl_blacs_intelmpi_lp64 back to -lmkl_blacs_openmpi_lp64. It works!
-
-   
 
 ## Install VASP with Wannier
 1.	Download Wannier90 from  http://www.wannier.org/download.html
@@ -221,68 +181,6 @@ $ make all
 5. All the executables are kept in the ~/build/espresso-5.4.0/bin folder.
 6. Voila! Use any of the executables for your work. ^_^
 
-# Steps to install LAMMPS
-## Linux
-1.	Download tarball lammps-stable.tar.gz from http://lammps.sandia.gov/download.html
-2.	Extract it into ~/build
-3.	Go into lammps-30Jul16/src and then do `$ make mpi` for simple parallel installation.
-4.	Executable lmp_mpi is created. Put this in PATH and use it!
-5.	Voila! ^_^
-6.	New Prob: If your lmp_mpi is nicely compiled but when you try to run parallel programs using “mpirun -np lmp_mpi -in in.test”, you get multiple “LAMMPS (30 Jul 2016) ERROR: Specified processors != physical processors (../comm.cpp:329)”. It means the mpicxx compiler wrapper is different than the lmp_mpi compiler wrapper. Like in this case, mpicxx is from openmpi but lmp_mpi takes libraries from IntelMPI. So, we have to change the MPI Library destination in the mpi makefile. Edit MPI Library destination: MPI_PATH = -L/home/build/openmpi-2.0.0-INTEL_17.0/lib/
-7.	Also, Intel MPI wrappers for both mpicxx and lmp_mpi run OK for older Intel versions. In newer versions complex MPI_blah_blah errors are coming. So better switch to openmpi libraries for LAMMPS
-8.	^_^
-9.	To install a new package like USER-MISC, do: `$ sudo make yes-user-misc`
-10.	Then redo `$sudo make mpi`
-11.	BUT you run into 1001 problems. If you point MPI_PATH to the openmpi libraries as in step 6, you always get this error during compilation  “libmpi.so: undefined reference to `__intel_sse2_strdup`”. According to intel, this is due to conflicting version of intel compilers (something to do with icc ifort being of different versions. But we are not using ifort in LAMMPS at all!). Also this error starts with a warning: libimf.so not found. So to point to libimf. 
-12.	Compiler mpicc linkflags can be found from `$ mpicc --showme:link` (output: `-pthread -Wl,-rpath -Wl,/home/mslab/build/openmpi-2.0.1-INTEL_17.0/lib -Wl,--enable-new-dtags -L/home/mslab/build/openmpi-2.0.1-INTEL_17.0/lib -lmpi`). Then edit `LINKFLAGS =	-g -O -pthread -Wl,-rpath -Wl, /opt/intel/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64/ -Wl,--enable-new-dtags -L/home/mslab/build/openmpi-2.0.1-intel-latest/lib -lmpi`
-13.	Note that there is a link to intel compiler libraries instead of openmpi libraries to point to libimf.so etc.
-14.	Now do `$ sudo make clean-mpi` and `$ sudo make -j12 mpi`. No errors!
-15.	Your suffering does not end here. No guarantee that the executable runs without errors. So TEST!
-16.	If you get this error on running: lmp_mpi: error while loading shared libraries: libmpi.so.20: cannot open shared object file: No such file or directory, add the libmpi.so.20 destination to your LD_LIBRARY_PATH variable in ~/.bashrc. Do $source ~/.bashrc
-17.	Saved the working Makefile as ‘Makefile.lmp_mpi.openmpiWithIntelCompilersWORKING’
-18.	Update on 15.07.2019: Example makefiles are available in src/MAKE/MACHINES. We can copy one of them and edit accordingly. Or better still, take src/MAKE/Makefile.mpi and do the above edits and then do `$make mpi`.
-19.	TIP: Install these packages for most work (you can check using `make pi`). `$ make yes-MANYBODY yes-misc yes-molecule yes-user-misc yes-kspace yes-user-phonon`:
-```
-Installed YES: package KSPACE
-Installed YES: package MANYBODY
-Installed YES: package MISC
-Installed YES: package MOLECULE
-Installed YES: package USER-MISC
-Installed YES: package USER-PHONON
-```
-
-## Windows
-1.	First install MPICH2:
-1.	Refer http://swash.sourceforge.net/online_doc/swashimp/node9.html
-2.	Download ver 1.4.1p1 from http://www.mpich.org/static/downloads/1.4.1p1/
-3.	On double-click, it might ask to 1st install .NET framework ver 2.0.50727. So go to website http://download.microsoft.com/download/7/0/3/703455ee-a747-4cc8-bd3e-98a615c3aedb/dotNetFx35setup.exe and download and install it. It will install via Windows Features.
-4.	Install it as you usually do. Note the secret passphrase. Here its “behappy”. **REMEMEBER to do it for Everyone**. Finish.
-5.	Add C:/Program Files/MPICH2/bin to PATH environment variable so that the 2 executables, smpd and mpiexec are recognizable.
-6.	Then do:
-```
-smpd -install
-mpiexec -remove
-mpiexec -register (Enter the account username and password)
-mpiexec -validate (Should come as SUCCESS)
-smpd -status (Should come as: smpd running on IIT)
-```
-2.	Then refer: http://rpm.lammps.org/windows.html to download and install LAMMPS-64 bit
-3.	lmp_mpi executable is created in Program Files/LAMMPS/bin folder.
-4.	For parallel execution use > `mpiexec -np # lmp_mpi ...`
-5.	Also you should probably do > `set OMP_NUM_THREADS=4` (or any other number I guess)
-6.	Voila! ^_^
-7.	Checkout “Steps to install Cygwin” for a different way.
-
-### Steps to install Cygwin in Windows (obviously):
-1.	Download cygwin and install by following Next>Next>...
-2.	Change name of your home directory by doing:
-```
-mkdir /home/bob
-echo "export HOME=/home/bob" >>.bashrc
-echo "export HOME=/home/bob" >>.bash_profile
-cp .bashrc .bash_profile /home/bob
-echo "cd" >>.bashrc
-```
 
 # Steps to install Siesta:
 1.	Download tarball from https://launchpad.net/siesta
@@ -441,6 +339,59 @@ XAPPLRESDIR=$MCR_ROOT/v92/X11/app-defaults
 `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MCR_ROOT/v92/runtime/glnxa64:$MCR_ROOT/v92/bin/glnxa64:$MCR_ROOT/v92/sys/os/glnxa64:$MCR_ROOT/v92/sys/opengl/lib/glnxa64`
 9.	Done
 
+# Steps to install LAMMPS
+## On Linux
+1.	Download tarball lammps-stable.tar.gz from http://lammps.sandia.gov/download.html
+2.	Extract it into ~/build
+3.	Go into lammps-30Jul16/src and then do `$ make mpi` for simple parallel installation.
+4.	Executable lmp_mpi is created. Put this in PATH and use it!
+5.	Voila! ^_^
+6.	New Prob: If your lmp_mpi is nicely compiled but when you try to run parallel programs using “mpirun -np lmp_mpi -in in.test”, you get multiple “LAMMPS (30 Jul 2016) ERROR: Specified processors != physical processors (../comm.cpp:329)”. It means the mpicxx compiler wrapper is different than the lmp_mpi compiler wrapper. Like in this case, mpicxx is from openmpi but lmp_mpi takes libraries from IntelMPI. So, we have to change the MPI Library destination in the mpi makefile. Edit MPI Library destination: MPI_PATH = -L/home/build/openmpi-2.0.0-INTEL_17.0/lib/
+7.	Also, Intel MPI wrappers for both mpicxx and lmp_mpi run OK for older Intel versions. In newer versions complex MPI_blah_blah errors are coming. So better switch to openmpi libraries for LAMMPS
+8.	^_^
+9.	To install a new package like USER-MISC, do: `$ sudo make yes-user-misc`
+10.	Then redo `$sudo make mpi`
+11.	BUT you run into 1001 problems. If you point MPI_PATH to the openmpi libraries as in step 6, you always get this error during compilation  “libmpi.so: undefined reference to `__intel_sse2_strdup`”. According to intel, this is due to conflicting version of intel compilers (something to do with icc ifort being of different versions. But we are not using ifort in LAMMPS at all!). Also this error starts with a warning: libimf.so not found. So to point to libimf. 
+12.	Compiler mpicc linkflags can be found from `$ mpicc --showme:link` (output: `-pthread -Wl,-rpath -Wl,/home/mslab/build/openmpi-2.0.1-INTEL_17.0/lib -Wl,--enable-new-dtags -L/home/mslab/build/openmpi-2.0.1-INTEL_17.0/lib -lmpi`). Then edit `LINKFLAGS =	-g -O -pthread -Wl,-rpath -Wl, /opt/intel/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64/ -Wl,--enable-new-dtags -L/home/mslab/build/openmpi-2.0.1-intel-latest/lib -lmpi`
+13.	Note that there is a link to intel compiler libraries instead of openmpi libraries to point to libimf.so etc.
+14.	Now do `$ sudo make clean-mpi` and `$ sudo make -j12 mpi`. No errors!
+15.	Your suffering does not end here. No guarantee that the executable runs without errors. So TEST!
+16.	If you get this error on running: lmp_mpi: error while loading shared libraries: libmpi.so.20: cannot open shared object file: No such file or directory, add the libmpi.so.20 destination to your LD_LIBRARY_PATH variable in ~/.bashrc. Do $source ~/.bashrc
+17.	Saved the working Makefile as ‘Makefile.lmp_mpi.openmpiWithIntelCompilersWORKING’
+18.	Update on 15.07.2019: Example makefiles are available in src/MAKE/MACHINES. We can copy one of them and edit accordingly. Or better still, take src/MAKE/Makefile.mpi and do the above edits and then do `$make mpi`.
+19.	TIP: Install these packages for most work (you can check using `make pi`). `$ make yes-MANYBODY yes-misc yes-molecule yes-user-misc yes-kspace yes-user-phonon`:
+```
+Installed YES: package KSPACE
+Installed YES: package MANYBODY
+Installed YES: package MISC
+Installed YES: package MOLECULE
+Installed YES: package USER-MISC
+Installed YES: package USER-PHONON
+```
+
+## On Windows
+1.	First install MPICH2:
+1.	Refer http://swash.sourceforge.net/online_doc/swashimp/node9.html
+2.	Download ver 1.4.1p1 from http://www.mpich.org/static/downloads/1.4.1p1/
+3.	On double-click, it might ask to 1st install .NET framework ver 2.0.50727. So go to website http://download.microsoft.com/download/7/0/3/703455ee-a747-4cc8-bd3e-98a615c3aedb/dotNetFx35setup.exe and download and install it. It will install via Windows Features.
+4.	Install it as you usually do. Note the secret passphrase. Here its “behappy”. **REMEMEBER to do it for Everyone**. Finish.
+5.	Add C:/Program Files/MPICH2/bin to PATH environment variable so that the 2 executables, smpd and mpiexec are recognizable.
+6.	Then do:
+```
+smpd -install
+mpiexec -remove
+mpiexec -register (Enter the account username and password)
+mpiexec -validate (Should come as SUCCESS)
+smpd -status (Should come as: smpd running on IIT)
+```
+2.	Then refer: http://rpm.lammps.org/windows.html to download and install LAMMPS-64 bit
+3.	lmp_mpi executable is created in Program Files/LAMMPS/bin folder.
+4.	For parallel execution use > `mpiexec -np # lmp_mpi ...`
+5.	Also you should probably do > `set OMP_NUM_THREADS=4` (or any other number I guess)
+6.	Voila! ^_^
+7.	Checkout “Steps to install Cygwin” for a different way.
+
+
 # Steps to install Anaconda and pymatgen
 1.	Download Anaconda installer for Linux from: https://www.anaconda.com/download/#linux (it will be a .sh file)
 2.	Run it using $ sh Anaconda-000.sh
@@ -466,5 +417,16 @@ OR (if you have installed Anaconda in your system)
 1.	Use conda: `$ conda create --shreeja my_pymatgen python`. It will install all dependencies for pymatgen.
 2.	Then activate this new environment `$conda activate my_pymatgen`
 3.	To use pymatgen, work in this environment.
+
+# Steps to install Cygwin in Windows (obviously):
+1.	Download cygwin and install by following Next>Next>...
+2.	Change name of your home directory by doing:
+```
+mkdir /home/bob
+echo "export HOME=/home/bob" >>.bashrc
+echo "export HOME=/home/bob" >>.bash_profile
+cp .bashrc .bash_profile /home/bob
+echo "cd" >>.bashrc
+```
 
 
