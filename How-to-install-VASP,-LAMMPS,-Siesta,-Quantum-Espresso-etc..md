@@ -8,27 +8,35 @@ A small guide to this Wiki:
   * [Install Intel® Parallel Studio XE Cluster Edition for Linux](#install-intel-parallel-studio-xe-cluster-edition-for-linux)
   * [Install OpenMPI with Intel C++ and Fortran compilers](#install-openmpi-with-intel-c-and-fortran-compilers)
 
-**DFT packages:** 
+**DFT and related packages:** 
 - [Steps to install VASP](#steps-to-install-vasp)
    * [Install VASP with Wannier](#install-vasp-with-wannier)
    * [Install VASP with VTST](#install-vasp-with-vtst)
 - [Steps to install Siesta with tbtrans](#steps-to-install-siesta)
    * [Install parallel tbtrans with netcdf support](#install-parallel-tbtrans-with-netcdf-support)
 - [Steps to install Quantum Espresso](#steps-to-install-quantum-espresso-old-version)
+   * [Steps to install pwgui](#steps-to-install-pwgui)
 - [Steps to install Abinit](#steps-to-install-abinit)
 - [Steps to install Gollum-2](#steps-to-install-gollum-2)
+- [Steps to install Phonopy (new attempt)](#steps-to-install-phonopy-new-attempt)
+  * [Steps to install phonopy (This is from a previous older attempt. Both should work presumably)](#steps-to-install-phonopy-this-is-from-a-previous-older-attempt-both-should-work-presumably)
+- [Steps to install ShengBTE](#steps-to-install-shengbte)
+- [Steps to install thirdorder.py](#steps-to-install-thirdorderpy)
 
 **Molecular Dynamics packages:**
 - [Steps to install LAMMPS](#steps-to-install-lammps)
    * [On Linux](#on-linux)
    * [On Windows](#on-windows)
 
+
 **Post-processing and Visualization:**
 - [Steps to install conda and pymatgen](#steps-to-install-conda-and-pymatgen)
 - [Steps to install Pymatgen (Python Materials Genomics) using python3.5](#steps-to-install-pymatgen-python-materials-genomics-using-python35)
 - [Steps to install Cygwin in Windows (obviously)](#steps-to-install-cygwin-in-windows-obviously)
-
-
+- [Steps to install Xcrysden](#steps-to-install-xcrysden)
+  * [On Linux](#on-linux)
+  * [On Windows using Cygwin](#on-windows-using-cygwin)
+- [Install and run Amazon Web Services ParallelCluster on Windows 10](#install-and-run-amazon-web-services-parallelcluster-on-windows-10)
 
 
 # Pre-requisite Installations
@@ -179,7 +187,12 @@ $ make all
 3. For additional programs, we do `$ make w90`, `$ make plumed` etc as necessary.
 4. Go into PW/examples and run `$ ./run_all_examples` to test your installation
 5. All the executables are kept in the ~/build/espresso-5.4.0/bin folder.
-6. Voila! Use any of the executables for your work. ^_^
+6. Done! Use any of the executables for your work. ^_^
+
+## Steps to install pwgui
+1.	Download self-contained standalone executable for linux .zip file from http://www-k3.ijs.si/kokalj/pwgui/download.html
+2.	Extract it.
+3.	Done! Pwgui executable can be used directly now. ^_^
 
 
 # Steps to install Siesta:
@@ -339,6 +352,114 @@ XAPPLRESDIR=$MCR_ROOT/v92/X11/app-defaults
 `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$MCR_ROOT/v92/runtime/glnxa64:$MCR_ROOT/v92/bin/glnxa64:$MCR_ROOT/v92/sys/os/glnxa64:$MCR_ROOT/v92/sys/opengl/lib/glnxa64`
 9.	Done
 
+# Steps to install Phonopy (new attempt)
+1.	Refer: https://atztogo.github.io/phonopy/install.html. Best way is to install using conda as explained in the link. Otherwise follow below steps.
+2.	`$ sudo apt-get install python-matplotlib python-yaml python-dev python-numpy`
+3.	Download ver 1.10.10 from https://sourceforge.net/projects/phonopy/files/phonopy/phonopy-1.10/
+4.	Inside ~/build do $`cp ../Downloads/phonopy-1.10.10.tar.gz ./`
+5.	Then do $ `tar xvfz phonopy-1.10.10.tar.gz`
+6.	Then $ `cd phonopy-1.10.10/`
+7.	Do $ `python setup.py install –home=.`
+8.	Write in ~/.bashrc: `export PYTHONPATH=$PYTHONPATH:/home/shreeja/build/phonopy-1.10.10/lib/python`
+9.	Open a new terminal and type `phonopy` <enter>
+10.	Done! Phonopy run! ^_^
+
+## Steps to install phonopy (This is from a previous older attempt. Both should work presumably)
+1.	Goto from http://atztogo.github.io/phonopy/install.html
+2.	Install matplotlib $`sudo apt-get install python-matplotlib`
+3.	Install python-yaml $`sudo pip install PyYAML`
+4.	Actually just do $ `sudo apt-get install python-dev python-numpy python-matplotlib python-yaml python-scipy texlive-fonts-recommended`
+5.	Download phonopy-1.10.8 from https://sourceforge.net/projects/phonopy/files/phonopy/phonopy-1.10/
+6.	Run $ `python setup.py install –home=.`
+7.	Add $ `export PYTHONPATH=~/build/phonopy-1.10.8/lib/python` to ~./bashrc
+8.	Sudo copy phonopy to one of the destinations in $PATH: $ `sudo cp /home/raj/build/phonopy-1.10.8/bin /usr/local/bin`
+
+
+# Steps to install ShengBTE
+1.	Download ShengBTE and thirdorder.py from http://www.shengbte.org/downloads
+2.	Installation instructions in https://bitbucket.org/sousaw/shengbte/src/master/README.md?fileviewer=file-view-default
+3.	Download spglib-1.7.4 from https://sourceforge.net/p/spglib/activity/?page=0&limit=100#55bf5f7e5fcbc92aaffd7688
+4.	Install lapack by $`sudo apt-get install liblapack*`
+5.	Install spglib by going to spglib-1.7.4 folder:
+```
+./configure
+sudo make install
+```
+6.	Goto ShengBTE folder
+1.	$ `cp arch.make.example Src/arch.make`
+2.	Set MKLROOT value by $ `export MKLROOT=/opt/intel/compilers_and_libraries_2016.0.109/linux/mkl`. Put this line in ~/.bashrc as well.
+3.	$ `vim arch.make` --> 
+     1.	Search for location of libmkl_lapack95_lp64.a etc in your system and set value of MKL as per that. Here just replace 'em64t' by 'intel64_lin'
+     2.	Search for libsymspg and put that path in $LDFLAGS in arch.make. That is, ```export LDFLAGS=-L/usr/local/lib -lsymspg
+     export FFLAGS=-fbacktrace -debug -O2 -static
+     export MPIFC=mpifort ```
+4.	`export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH`
+5.	Because we are going to use only OpenMPI compiler (that is why wrote mpifort instead of mpiifort), make sure all library dependencies of ShengBTE (can be obtained from `ldd ShengBTE`) are taken from OpenMPI libraries and not Intel libraries. To do this ensure that LD_LIBRARY_PATH starts with the OpenMPI libraries (i.e /usr/local/lib) followed by other libraries.
+     1.	Note: In case, you have not installed openMPI and are using the MPI that came with the system, then probably mpifort won’t be available. Then we use `MPIFC=mpiifort` and `FFLAGS = -fbacktrace -debug -O2` (i.e. remove the -static_intel option) and run make all.
+     2.	Arch.make: 
+```
+	export FFLAGS=-fbacktrace -debug -O2
+	export LDFLAGS=-L/usr/local/lib -lsymspg
+	export MPIFC=mpiifort
+	MKL=$(MKLROOT)/lib/intel64_lin/libmkl_lapack95_lp64.a -Wl,--start-group \
+	$(MKLROOT)/lib/intel64_lin/libmkl_intel_lp64.a                          \
+	 $(MKLROOT)/lib/intel64_lin/libmkl_sequential.a                         \
+	 $(MKLROOT)/lib/intel64_lin/libmkl_core.a -Wl,--end-group -lpthread -lm
+	export LAPACK=$(MKL)
+	export LIBS=$(LAPACK)
+```
+6.	$ `make all`
+7.	Put ShengBTE executable’s path in $PATH.
+8.	Test ShengBTE in Test-VASP folder.
+9.	Done! ShengBTE executable is created! ^_^
+
+# Steps to install thirdorder.py:
+
+1.	Download from http://www.shengbte.org/downloads and extract thirdorder.py in ~/build
+2.	Go inside thirdorder
+3.	Edit setup.py file
+1.	Mention location of spglib/spglib.h in `INCLUDE_DIRS=["/usr/local/include"]`
+2.	Mention locatin of spglib libraries (libsymspg.*) in `LIBRARY_DIRS=["/usr/local/lib"]`
+4.	$ `./compile.sh`
+5.	thirdorder_core.so, thirdorder_common.py and thirdorder_vasp.py will have been created.
+6.	Copy these to $PATH.
+7.	Done! ^_^
+
+
+# Steps to install phono3py
+1.	Goto http://atztogo.github.io/phono3py/install.html
+2.	Install following python modules and libraries by doing $ `sudo apt-get install python-numpy python-matplotlib python-yaml python-h5py libgomp1 liblapacke-dev`:
+      1. numpy
+      2. matplotlib
+      3. yaml
+      4. h5py – error of file not hd5f.h found,  do $`sudo apt-get install libhdf5-dev`
+      5. libgomp1
+      6. liblapacke-dev
+      7. liblapacke
+3.	Download from ver 1.10.9 from: https://sourceforge.net/projects/phonopy/files/phonopy/phonopy-1.10/
+4.	Inside ~/build do $`cp ../Downloads/phono3py-1.10.9.tar.gz ./`
+5.	Then do $ `tar xvfz phono3py-1.10.9.tar.gz`
+6.	Then $ `cd phono3py-1.10.9/`
+7.	Change setup3.py to reflect where liblapacke libraries and headers are:
+```
+#if platform.system() == 'Darwin':
+#    include_dirs += ['../lapack-3.5.0/lapacke/include']
+#    extra_link_args = ['../lapack-3.5.0/liblapacke.a']
+```
+TO
+```
+if platform.system() == 'Darwin':
+    include_dirs += ['usr/include']
+    extra_link_args = ['usr/lib/liblapacke.a']
+```
+8.	Then do $ `python setup3.py install --home=.`
+9.	Make sure  `$PYTHONPATH = /home/raj/build/phonopy-1.10.8/lib/python`
+10.	Then add `export PYTHONPATH=$PYTHONPATH:/home/raj/build/phono3py-1.10.9/lib/python` to ~/.bashrc so that phono3py library files are also included
+11.	Done! ^_^
+
+
+***
+
 # Steps to install LAMMPS
 ## On Linux
 1.	Download tarball lammps-stable.tar.gz from http://lammps.sandia.gov/download.html
@@ -388,9 +509,10 @@ smpd -status (Should come as: smpd running on IIT)
 3.	lmp_mpi executable is created in Program Files/LAMMPS/bin folder.
 4.	For parallel execution use > `mpiexec -np # lmp_mpi ...`
 5.	Also you should probably do > `set OMP_NUM_THREADS=4` (or any other number I guess)
-6.	Voila! ^_^
+6.	Done! ^_^
 7.	Checkout “Steps to install Cygwin” for a different way.
 
+***
 
 # Steps to install Anaconda and pymatgen
 1.	Download Anaconda installer for Linux from: https://www.anaconda.com/download/#linux (it will be a .sh file)
@@ -428,5 +550,61 @@ echo "export HOME=/home/bob" >>.bash_profile
 cp .bashrc .bash_profile /home/bob
 echo "cd" >>.bashrc
 ```
+
+# Steps to install XcrySDen:
+## On Linux
+1.	Download linux x86_64 binary package (not the source package) from http://www.xcrysden.org/Download.html
+2.	Extract and get inside xcrysden-1.5.60-bin-shared.
+3.	Then do $`./xcrysden`
+4.	Got error: error while loading shared libraries: libtk8.5.so:
+5.	Do $`sudo apt-get install build-essential gfortran freeglut3-dev tcl8.5-dev tk8.5-dev`
+6.	It works now!
+
+## On Windows using Cygwin
+1.	Install Cygwin by running https://www.cygwin.com/setup-x86_64.exe
+2.	It will list packages to install according to our need.
+3. For xcrysden, install the following (list also given in README.cygwin of xcrysden distro) in Cygwin by running setup.exe again:
+```
+vim
+openssh
+libgfortran3-6.4.0-5 (for cannot load shared libraries: cyggfortran-3.dll error on doing Step 5)
+tcl-tk (tcl-tk-8.5.18-1; only v8.5 not v8.6)
+tcl-8.5.18-1
+fftw3
+libGL1
+libGLU1
+xorg-server
+xinit
+xlaunch
+xorg-docs
+bash 
+bc
+coreutils
+gawk
+grep
+gzip
+ImageMagick
+less
+more
+```
+4.	Download and unzip xcrysden source tar.
+5.	Run cygwin. Do $ `cd /cygdrive/c/Users/shreeja/Downloads/build/xcrysden-folder/`
+6.	Then run `./xcrysden`. Mostly there will be some error.
+7.	If you get error libtcl8.5.dll no such file or directory, means you need to install the package containing this library file.
+8.	Search for the missing dll in https://cygwin.com/cgi-bin2/package-grep.cgi
+9.	Then install those packages
+10.	Run `startx` to open the X-terminal
+11.	Run `./xcrysden` in the X-terminal
+12.	Hopefully, it works! :D
+
+# Install and run Amazon Web Services ParallelCluster on Windows 10
+1.	Your Windows should already have python installed in it. Best way is to install Anaconda for Windows. For me, it installs Python 3.7. 
+2.	Refer to https://docs.aws.amazon.com/parallelcluster/latest/ug/install-virtualenv.html
+3.	Open Anaconda prompt. Do > `pip install --user --upgrade virtualenv`
+4.	If virtualenv command is not found when executing, add virtualenv.exe’s location to the environment variable PATH.
+5.	Create a virtual environment to run AWS, apc-ve. Do > `virtualenv %USERPROFILE%\apc-ve`
+6.	Activate the new virtualenv. Do > `%USERPROFILE%\apc-ve\Scripts\activate`
+7.	> `pip install --upgrade aws-parallelcluster`
+8.	Do > `pcluster version` to check if its installed.
 
 
