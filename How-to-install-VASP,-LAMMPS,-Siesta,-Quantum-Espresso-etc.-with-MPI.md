@@ -20,9 +20,10 @@ A small guide to this Wiki:
 - [Steps to install Gollum-2](#steps-to-install-gollum-2)
 - [Steps to install Phonopy (new attempt)](#steps-to-install-phonopy-new-attempt)
   * [Steps to install phonopy (This is from a previous older attempt. Both should work presumably)](#steps-to-install-phonopy-this-is-from-a-previous-older-attempt-both-should-work-presumably)
+- [Steps to install phono3py](#steps-to-install-phono3py)
 - [Steps to install ShengBTE](#steps-to-install-shengbte)
 - [Steps to install thirdorder.py](#steps-to-install-thirdorderpy)
-- [Steps to install phono3py](#steps-to-install-phono3py)
+
 
 **Molecular Dynamics packages:**
 - [Steps to install LAMMPS](#steps-to-install-lammps)
@@ -375,8 +376,39 @@ XAPPLRESDIR=$MCR_ROOT/v92/X11/app-defaults
 7.	Add $ `export PYTHONPATH=~/build/phonopy-1.10.8/lib/python` to ~./bashrc
 8.	Sudo copy phonopy to one of the destinations in $PATH: $ `sudo cp /home/raj/build/phonopy-1.10.8/bin /usr/local/bin`
 
+# Steps to install phono3py
+1.	Goto http://atztogo.github.io/phono3py/install.html
+2.	Install following python modules and libraries by doing $ `sudo apt-get install python-numpy python-matplotlib python-yaml python-h5py libgomp1 liblapacke-dev`:
+      1. numpy
+      2. matplotlib
+      3. yaml
+      4. h5py – error of file not hd5f.h found,  do $`sudo apt-get install libhdf5-dev`
+      5. libgomp1
+      6. liblapacke-dev
+      7. liblapacke
+3.	Download from ver 1.10.9 from: https://sourceforge.net/projects/phonopy/files/phonopy/phonopy-1.10/
+4.	Inside ~/build do $`cp ../Downloads/phono3py-1.10.9.tar.gz ./`
+5.	Then do $ `tar xvfz phono3py-1.10.9.tar.gz`
+6.	Then $ `cd phono3py-1.10.9/`
+7.	Change setup3.py to reflect where liblapacke libraries and headers are:
+```
+#if platform.system() == 'Darwin':
+#    include_dirs += ['../lapack-3.5.0/lapacke/include']
+#    extra_link_args = ['../lapack-3.5.0/liblapacke.a']
+```
+TO
+```
+if platform.system() == 'Darwin':
+    include_dirs += ['usr/include']
+    extra_link_args = ['usr/lib/liblapacke.a']
+```
+8.	Then do $ `python setup3.py install --home=.`
+9.	Make sure  `$PYTHONPATH = /home/raj/build/phonopy-1.10.8/lib/python`
+10.	Then add `export PYTHONPATH=$PYTHONPATH:/home/raj/build/phono3py-1.10.9/lib/python` to ~/.bashrc so that phono3py library files are also included
+11.	Done! ^_^
 
-# Steps to install ShengBTE
+
+# Steps to install ShengBTE (probably too old now)
 1.	Download ShengBTE and thirdorder.py from http://www.shengbte.org/downloads
 2.	Installation instructions in https://bitbucket.org/sousaw/shengbte/src/master/README.md?fileviewer=file-view-default
 3.	Download spglib-1.7.4 from https://sourceforge.net/p/spglib/activity/?page=0&limit=100#55bf5f7e5fcbc92aaffd7688
@@ -414,7 +446,7 @@ sudo make install
 8.	Test ShengBTE in Test-VASP folder.
 9.	Done! ShengBTE executable is created! ^_^
 
-# Steps to install thirdorder.py:
+# Steps to install thirdorder.py: (probably too old now)
 
 1.	Download from http://www.shengbte.org/downloads and extract thirdorder.py in ~/build
 2.	Go inside thirdorder
@@ -425,38 +457,6 @@ sudo make install
 5.	thirdorder_core.so, thirdorder_common.py and thirdorder_vasp.py will have been created.
 6.	Copy these to $PATH.
 7.	Done! ^_^
-
-
-# Steps to install phono3py
-1.	Goto http://atztogo.github.io/phono3py/install.html
-2.	Install following python modules and libraries by doing $ `sudo apt-get install python-numpy python-matplotlib python-yaml python-h5py libgomp1 liblapacke-dev`:
-      1. numpy
-      2. matplotlib
-      3. yaml
-      4. h5py – error of file not hd5f.h found,  do $`sudo apt-get install libhdf5-dev`
-      5. libgomp1
-      6. liblapacke-dev
-      7. liblapacke
-3.	Download from ver 1.10.9 from: https://sourceforge.net/projects/phonopy/files/phonopy/phonopy-1.10/
-4.	Inside ~/build do $`cp ../Downloads/phono3py-1.10.9.tar.gz ./`
-5.	Then do $ `tar xvfz phono3py-1.10.9.tar.gz`
-6.	Then $ `cd phono3py-1.10.9/`
-7.	Change setup3.py to reflect where liblapacke libraries and headers are:
-```
-#if platform.system() == 'Darwin':
-#    include_dirs += ['../lapack-3.5.0/lapacke/include']
-#    extra_link_args = ['../lapack-3.5.0/liblapacke.a']
-```
-TO
-```
-if platform.system() == 'Darwin':
-    include_dirs += ['usr/include']
-    extra_link_args = ['usr/lib/liblapacke.a']
-```
-8.	Then do $ `python setup3.py install --home=.`
-9.	Make sure  `$PYTHONPATH = /home/raj/build/phonopy-1.10.8/lib/python`
-10.	Then add `export PYTHONPATH=$PYTHONPATH:/home/raj/build/phono3py-1.10.9/lib/python` to ~/.bashrc so that phono3py library files are also included
-11.	Done! ^_^
 
 
 ***
