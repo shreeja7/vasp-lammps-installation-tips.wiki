@@ -537,7 +537,7 @@ smpd -status (Should come as: smpd running on IIT)
 10.	Refer to this link for more: http://docs.python-guide.org/en/latest/dev/virtualenvs/ 
 
 OR (if you have installed Anaconda in your system)
-1.	Use conda: `$ conda create --shreeja my_pymatgen python`. It will install all dependencies for pymatgen.
+1.	Use conda: `$ conda create --name my_pymatgen python`.
 2.	Then activate this new environment `$conda activate my_pymatgen`
 3.	To use pymatgen, work in this environment.
 
