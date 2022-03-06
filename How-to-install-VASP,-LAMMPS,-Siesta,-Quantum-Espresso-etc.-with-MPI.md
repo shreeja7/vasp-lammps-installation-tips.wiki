@@ -2,6 +2,8 @@ I made this Wiki to list down the steps to install various popular Computational
 
 I hope it helps anyone who is starting with these packages and facing problems with installation!
 
+Update: March 2022 - [Steps for VASPv6.2.1 installation with Intel OneAPI](#install-vaspv621-with-intel-oneapi)
+
 A small guide to this Wiki:
 
 [**Pre-requisite installations to set up your system**](#pre-requisite-installations)
@@ -12,6 +14,7 @@ A small guide to this Wiki:
 - [Steps to install VASP](#steps-to-install-vasp)
    * [Install VASP with Wannier](#install-vasp-with-wannier)
    * [Install VASP with VTST](#install-vasp-with-vtst)
+   * [Install VASPv6.2.1 with Intel OneAPI](#install-vaspv621-with-intel-oneapi)
 - [Steps to install Siesta with tbtrans](#steps-to-install-siesta)
    * [Install parallel tbtrans with netcdf support](#install-parallel-tbtrans-with-netcdf-support)
 - [Steps to install Quantum Espresso](#steps-to-install-quantum-espresso-old-version)
@@ -175,6 +178,26 @@ LIBS   =  -L$(LIBDIR) -lmkl_core -lmkl_intel_lp64 -lmkl_sequential -lpthread
 6.	Yay! VTST also good.
 7.	But remember to do `ulimit -u unlimited` and `ulimit -s unlimited` before running VASP to avoid SISEGV segmentation faults. Oh, and also, I found the golden rule ----- “always use <1 core/atom”!
 8.	^_^
+
+## Install VASPv6.2.1 with Intel OneAPI
+1. Make sure Intel OneAPI is installed. It was already installed in my system, so I don't have the instructions how to install it. It is typically found in places like `/opt/intel/oneapi/` or `/nfs/intel/oneapi`
+2. First do `source /nfs/intel/oneapi/setvars.sh`, so that all Intel binary and library paths are appended to you $PATH and $LD_LIBRARY_PATH. This allows us to run Intel mpi, fortran, c++ executables.
+3. Extract vaspv6.2.1.tar.gz and enter.
+4. Look at the makefiles inside arch directory, and copy makefile.include.linux_intel. `cp arch/makefile.include.linux_intel ./makefile.include`
+5. Compiling fftw3xf libraries:
+    1. Go to /nfs/intel/oneapi/mkl/latest/interfaces/fftw3xf/
+    2. Try doing `make libintel64`
+    3. This will work only if you have permission to write in the current directory (.)
+    4. If you don't have write permission (like me), create a new directory in your home and do `make libintel64 INSTALL_DIR=/home/shreeja/build/fftw3xf_lib_oneapi/`
+    5. It should now create a libfftw3xf_intel.a in the INSTALL_DIR specified.
+6. Time to edit the `makefile.include`:
+    1. Most things do not need modification. Check out VASP's installation wiki for customization (https://www.vasp.at/wiki/index.php/Installing_VASP.6.X.X)
+    2. Check if $(MKLROOT)/lib/intel64 contains lmkl_blacs_intelmpi_lp64.a, libmkl_scalapack_lp64.a. Do `ls $MKLROOT/lib/intel64`
+    3. If you have compiled fftw3xf libraries in a custom directory make sure to include the INSTALL_DIR/libfftw3xf_intel.a in OBJECTS: `OBJECTS    = fftmpiw.o fftmpi_map.o fft3dlib.o fftw3d.o /home/shreeja/build/fftw3xf_lib_oneapi/libfftw3xf_intel.a`
+    4. Rest remains same
+7. To install the standard, gamma-point only and non-collinear versions: `make DEPS=1 -j12 std`, `make DEPS=1 -j12 gam`, `make DEPS=1 -j12 ncl`
+8. VASP executables are now created inside `/home/shreeja/build/vasp.6.2.1/bin`.
+9. ^_^
 
 # Steps to install Quantum Espresso (old version)
 
